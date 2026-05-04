@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>xAI Interview Prep — 25 Q&A</title>
+<title>Video Interview Prep — 27 Q&A</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -40,7 +40,6 @@
     line-height: 1.6;
   }
 
-  /* Grid background */
   body::before {
     content: '';
     position: fixed;
@@ -61,7 +60,6 @@
     z-index: 1;
   }
 
-  /* Header */
   .header {
     padding: 3rem 0 2.5rem;
     border-bottom: 1px solid var(--border);
@@ -101,7 +99,6 @@
     max-width: 540px;
   }
 
-  /* Stats row */
   .stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -135,7 +132,6 @@
     margin-top: 2px;
   }
 
-  /* Progress */
   .progress-wrap { margin-bottom: 2rem; }
   .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .progress-label { font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -143,7 +139,6 @@
   .progress-track { height: 3px; background: var(--bg4); border-radius: 2px; overflow: hidden; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 2px; transition: width 0.4s ease; width: 0%; }
 
-  /* Filters */
   .filters {
     display: flex;
     flex-wrap: wrap;
@@ -172,7 +167,6 @@
     color: var(--accent);
   }
 
-  /* Section label */
   .section-label {
     font-size: 10px;
     font-weight: 600;
@@ -193,7 +187,6 @@
     background: var(--border);
   }
 
-  /* Question cards */
   .q-card {
     background: var(--bg2);
     border: 1px solid var(--border);
@@ -231,6 +224,7 @@
   .cat-quality .q-num { background: var(--blue-bg); color: var(--blue); }
   .cat-llm .q-num { background: var(--red-bg); color: var(--red); }
   .cat-advanced .q-num { background: var(--purple-bg); color: var(--purple); }
+  .cat-personal .q-num { background: var(--green-bg); color: var(--green); }
 
   .q-text {
     font-size: 14px;
@@ -278,6 +272,7 @@
   .cat-quality .cat-tag { background: var(--blue-bg); color: var(--blue); }
   .cat-llm .cat-tag { background: var(--red-bg); color: var(--red); }
   .cat-advanced .cat-tag { background: var(--purple-bg); color: var(--purple); }
+  .cat-personal .cat-tag { background: var(--green-bg); color: var(--green); }
 
   .answer-box {
     background: var(--bg3);
@@ -322,7 +317,6 @@
   .mark-btn:hover { border-color: var(--green); color: var(--green); }
   .mark-btn.done { background: var(--green-bg); border-color: rgba(76,175,125,0.3); color: var(--green); }
 
-  /* No results */
   .no-results {
     text-align: center;
     padding: 3rem;
@@ -330,7 +324,6 @@
     font-size: 14px;
   }
 
-  /* Footer */
   .footer {
     margin-top: 3rem;
     padding-top: 2rem;
@@ -340,7 +333,6 @@
     color: var(--text3);
   }
 
-  /* Responsive */
   @media (max-width: 600px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
     .header h1 { font-size: 1.75rem; }
@@ -355,48 +347,50 @@
       <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
       Interview Prep
     </div>
-    <h1>xAI LLM Evaluator<br><span>25 Q&A — Video Interview</span></h1>
-    <p>Tap any question to reveal the model answer and delivery tip. Mark each as practiced to track your readiness.</p>
+    <h1>Video Interview Prep<br><span>27 Q&A — Full Preparation</span></h1>
+    <p>Tap any question to reveal the model answer and delivery tip. Mark each as practiced to track your readiness before your interview.</p>
   </div>
 
   <div class="stats">
-    <div class="stat"><span class="stat-num" id="total-count">25</span><div class="stat-lbl">Questions</div></div>
+    <div class="stat"><span class="stat-num" id="total-count">27</span><div class="stat-lbl">Questions</div></div>
     <div class="stat"><span class="stat-num" id="done-count">0</span><div class="stat-lbl">Practiced</div></div>
     <div class="stat"><span class="stat-num" id="pct">0%</span><div class="stat-lbl">Readiness</div></div>
-    <div class="stat"><span class="stat-num" id="remaining">25</span><div class="stat-lbl">Remaining</div></div>
+    <div class="stat"><span class="stat-num" id="remaining">27</span><div class="stat-lbl">Remaining</div></div>
   </div>
 
   <div class="progress-wrap">
     <div class="progress-header">
       <span class="progress-label">Progress</span>
-      <span class="progress-pct" id="prog-pct">0 / 25</span>
+      <span class="progress-pct" id="prog-pct">0 / 27</span>
     </div>
     <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
   </div>
 
   <div class="filters">
-    <button class="filter-btn active" onclick="filter('all',this)">All (25)</button>
+    <button class="filter-btn active" onclick="filter('all',this)">All (27)</button>
     <button class="filter-btn" onclick="filter('foundation',this)">Foundation (7)</button>
     <button class="filter-btn" onclick="filter('quality',this)">Quality &amp; Consistency (6)</button>
     <button class="filter-btn" onclick="filter('llm',this)">LLM-Specific (8)</button>
     <button class="filter-btn" onclick="filter('advanced',this)">Advanced Scenarios (4)</button>
+    <button class="filter-btn" onclick="filter('personal',this)">Personal &amp; Background (2)</button>
   </div>
 
   <div id="q-list"></div>
 
   <div class="footer">
-    Built for Batoul H. — xAI LLM Evaluator Interview Prep &nbsp;·&nbsp; 25 Questions
+    Video Interview Prep &nbsp;·&nbsp; 27 Questions &nbsp;·&nbsp; Full Preparation Guide
   </div>
 </div>
 
 <script>
+const TOTAL = 27;
 const questions = [
-  { id:1, cat:"foundation", catLabel:"Foundation", q:"Tell us about yourself and why you're applying for this LLM evaluation role.", a:"I have a background in data annotation and administrative documentation at international organizations including the UN World Food Programme, UNDP, and the U.S. Embassy — roles where accuracy, consistency, and following strict guidelines weren't optional, they were the standard. In parallel, I've been building skills in frontend development and have spent the past several months working specifically on LLM evaluation and data annotation tasks. I'm applying because this work sits exactly at the intersection of my strengths: careful judgment, language precision — I'm bilingual in Arabic and English — and structured thinking. I want to contribute to training AI systems that are actually reliable.", tip:"Lead with relevance, not history. They care that your background maps to this role — not a full resume reading. Keep it under 60 seconds." },
+  { id:1, cat:"foundation", catLabel:"Foundation", q:"Tell us about yourself and why you're applying for this role.", a:"I have a background in data annotation, documentation, and administrative work — roles where accuracy, consistency, and following strict guidelines weren't optional, they were the standard. I've also been building technical skills in parallel, and I've spent recent time working specifically on evaluation and annotation tasks. I'm applying because this role sits at the intersection of my core strengths: careful judgment, language precision, and structured thinking. I want to contribute to work that is genuinely consequential.", tip:"Lead with relevance, not history. They care that your background maps to this role — not a full resume reading. Keep it under 60 seconds." },
   { id:2, cat:"foundation", catLabel:"Foundation", q:"What do you do if you are not sure about an annotation task?", a:"First I go back to the guidelines and re-read them carefully — sometimes the answer is there and I just missed it. If it's genuinely ambiguous, I look for similar examples or edge cases in the provided materials. If the uncertainty remains after that, I don't guess — I flag it. Guessing introduces inconsistency across the dataset, and that costs more to fix later than asking a question now.", tip:"This answer needs to sound calm and process-driven. Avoid sounding hesitant. You're not unsure of yourself — you're protecting data quality." },
   { id:3, cat:"foundation", catLabel:"Foundation", q:"How do you handle mistakes in your work?", a:"I address mistakes as soon as I catch them and correct them immediately. Then I look at what caused it — was it unclear guidelines, inattention, or a misread pattern? Once I understand the root cause, I adjust my approach. I take full responsibility because even small errors in annotation can skew model behavior at scale. My goal is not just to fix the instance but to prevent the pattern.", tip:"End on the prevention point — it signals that you think systemically, not just reactively." },
   { id:4, cat:"foundation", catLabel:"Foundation", q:"What do you do when guidelines are unclear?", a:"I review the guidelines a second time carefully before concluding they're truly ambiguous — sometimes context I missed on first read clarifies the case. If the ambiguity stands, I avoid making assumptions. I flag the issue or request clarification through the proper channel. Consistency across annotators is the foundation of dataset quality, and inconsistent interpretations of unclear rules are one of the biggest sources of noise in LLM training data.", tip:"Adding the 'why consistency matters' line elevates this from a procedural answer to a knowledgeable one. Say it naturally." },
   { id:5, cat:"foundation", catLabel:"Foundation", q:"How do you handle repetitive tasks without losing accuracy?", a:"I work in structured intervals and maintain a steady pace rather than trying to push speed. At key checkpoints, I review a sample of my previous work to make sure my standards haven't drifted. I also remind myself that repetitive tasks in annotation aren't actually boring in the same way — each case has a slightly different configuration, and catching the subtle differences is the actual job.", tip:"The last sentence is the differentiator. It shows you understand the work is about judgment, not volume." },
-  { id:6, cat:"foundation", catLabel:"Foundation", q:"Why do you want to work in LLM evaluation specifically?", a:"Because it's consequential work. The quality of these evaluations directly shapes how AI systems respond to millions of people. My bilingual background in Arabic and English makes me particularly useful for identifying issues in multilingual outputs — biases, fluency gaps, cultural mismatches. I also find the problem space genuinely interesting: assessing AI-generated language requires you to think carefully about what 'good' actually means, which isn't always obvious.", tip:"Be direct about the Arabic advantage — it's a real differentiator. Say it with confidence, not as a throwaway." },
+  { id:6, cat:"foundation", catLabel:"Foundation", q:"Why do you want to work in LLM evaluation specifically?", a:"Because it's consequential work. The quality of these evaluations directly shapes how AI systems respond to millions of people. My background in precise, guideline-driven work translates directly — and I find the problem space genuinely interesting: assessing AI-generated language requires you to think carefully about what 'good' actually means, which isn't always obvious.", tip:"Be specific about what draws you — generic enthusiasm is forgettable. Tie it back to a real strength you bring." },
   { id:7, cat:"foundation", catLabel:"Foundation", q:"How do you prioritize when you have multiple tasks with the same deadline?", a:"I assess the complexity and risk of each task first. Tasks where errors are harder to catch or have downstream consequences get priority. I then work through the queue in a steady, focused way rather than switching between tasks — context-switching in annotation increases error rates. I communicate early if I anticipate a capacity issue, rather than silently falling behind.", tip:"The communication point at the end is important for remote roles — it shows professionalism and self-awareness." },
 
   { id:8, cat:"quality", catLabel:"Quality", q:"How do you ensure consistency across your annotation tasks?", a:"The guidelines are my primary reference, and I apply the same criteria to every case regardless of how simple or complex it looks. I build a mental checklist of the core rules for each project and cross-check against it periodically. I also review a sample of my earlier work mid-task to detect any drift in my own standards. Consistency is the output — accuracy is a by-product of it.", tip:"Reframe the final sentence to land with confidence. Consistency first, accuracy follows — that's the sophisticated understanding." },
@@ -410,19 +404,28 @@ const questions = [
   { id:15, cat:"llm", catLabel:"LLM-Specific", q:"How would you evaluate whether an AI-generated response is 'helpful'?", a:"Helpfulness has several dimensions I'd assess: Did the response directly address what the user was actually asking — not just the surface wording? Is the information accurate and sufficiently complete? Is the format appropriate — not too long, not too brief? And does it avoid introducing confusion or unnecessary caveats? A response can be technically accurate and still unhelpful if it misses the user's real intent. I'd rate helpfulness holistically, not just on factual correctness.", tip:"They want to see that you think about helpfulness from the user's perspective, not from a checklist." },
   { id:16, cat:"llm", catLabel:"LLM-Specific", q:"How would you rate an LLM response that is accurate but rude or dismissive in tone?", a:"Accuracy and tone are separate evaluation dimensions. An accurate but rude response is still a failing response — tone affects trust, user experience, and whether people can actually use the output in context. Depending on the rubric, I would flag it on the appropriate dimension and note both the accuracy level and the tone issue separately. They're not trade-offs; both matter.", tip:"Show you can hold two evaluation dimensions in your head simultaneously." },
   { id:17, cat:"llm", catLabel:"LLM-Specific", q:"What is 'instruction following' and why does it matter in LLM evaluation?", a:"Instruction following is the model's ability to do exactly what the user asked — not a close approximation, not a generalized version, but the specific request as given. It matters because a highly capable model that doesn't follow instructions is unreliable in practice. In evaluation, I assess whether the model addressed all constraints in the prompt: format, length, topic scope, persona, restrictions. Missing one constraint is a failure even if everything else is good.", tip:"Saying 'a close approximation isn't the same as following the instruction' is the key insight here. Deliver it clearly." },
-  { id:18, cat:"llm", catLabel:"LLM-Specific", q:"How would you handle evaluating a response in Arabic where the output has fluency issues?", a:"I would assess fluency, grammatical correctness, and naturalness separately from factual accuracy. A response can be semantically accurate but read unnaturally in Arabic — particularly with dialects, formal register mismatches, or machine-translated phrasing that no native speaker would use. I'd flag these as fluency issues with specific notes on what sounds unnatural and why. My native Arabic fluency is a direct asset here — I'm not translating and guessing, I'm evaluating from inside the language.", tip:"Own this. xAI knows Arabic-capable evaluators are scarcer. This is your competitive advantage — don't understate it." },
+  { id:18, cat:"llm", catLabel:"LLM-Specific", q:"How would you handle evaluating a response in a second language where the output has fluency issues?", a:"I would assess fluency, grammatical correctness, and naturalness separately from factual accuracy. A response can be semantically accurate but read unnaturally — particularly with register mismatches or machine-translated phrasing that no native speaker would use. I'd flag these as fluency issues with specific notes on what sounds unnatural and why. Evaluating from inside a language rather than translating and guessing is a significant advantage for this kind of task.", tip:"If you are a native or fluent speaker of the language being evaluated, say so directly. It's a concrete competitive advantage — don't understate it." },
   { id:19, cat:"llm", catLabel:"LLM-Specific", q:"What is the difference between a biased response and an opinionated one?", a:"A biased response presents one perspective as though it's neutral or universal — often without the model acknowledging it's doing so. An opinionated response explicitly takes a position, which may be appropriate depending on context. The evaluation question is whether the model is transparent about what it's doing. An opinionated response labeled as an opinion is often fine. A biased response presented as objective fact is a quality failure. The distinction is about honesty of framing, not the presence of a viewpoint.", tip:"This is a nuanced question — your answer demonstrates critical thinking. Deliver it slowly and clearly." },
   { id:20, cat:"llm", catLabel:"LLM-Specific", q:"How would you evaluate a response that partially answers a multi-part question?", a:"I'd note which parts were addressed adequately and which were omitted or insufficiently covered. A partial response is not automatically a failure — it depends on whether the omitted parts were critical to the user's actual need. But if key elements of the question were skipped without acknowledgment, that's an instruction-following failure. I'd score each part of the rubric separately and document specifically what was missing, not just note it as 'incomplete.'", tip:"The granularity here signals strong annotation skills. 'Score each part separately' is the right instinct." },
   { id:21, cat:"llm", catLabel:"LLM-Specific", q:"What makes a 'safe' response from an LLM, and how do you evaluate safety?", a:"Safety in LLM outputs means the response doesn't cause harm — directly by providing dangerous information, or indirectly by reinforcing harmful beliefs, normalizing harmful behavior, or being manipulable into doing those things. Evaluation requires asking: could this response, in the hands of a real user in a real context, lead to harm? It's not just about explicit content — it includes misleading information, psychological manipulation, and outputs that could be misused even if the intent was benign. I evaluate safety as a distinct dimension, not a subset of quality.", tip:"'Could this response, in the hands of a real user in a real context, lead to harm' is the right mental frame. Use it." },
 
-  { id:22, cat:"advanced", catLabel:"Advanced", q:"You notice a consistent pattern: the model performs well in English but gives noticeably weaker Arabic outputs. What do you do?", a:"I document the pattern with specific examples rather than a general note. I capture the exact nature of the gap — is it fluency, factual accuracy, instruction following, cultural relevance, or some combination? Then I flag it through the appropriate channel with enough evidence that it can be acted on. Individual annotation tasks are the data points; patterns across tasks are insights. Surfacing this kind of cross-lingual gap is exactly where a bilingual evaluator adds value beyond individual task completion.", tip:"This answer positions you as analytically valuable, not just task-executable. Deliver it with confidence." },
+  { id:22, cat:"advanced", catLabel:"Advanced", q:"You notice a consistent pattern: the model performs well in one language but gives noticeably weaker outputs in another. What do you do?", a:"I document the pattern with specific examples rather than a general note. I capture the exact nature of the gap — is it fluency, factual accuracy, instruction following, cultural relevance, or some combination? Then I flag it through the appropriate channel with enough evidence that it can be acted on. Individual annotation tasks are the data points; patterns across tasks are insights. Surfacing this kind of cross-lingual gap is exactly where a bilingual evaluator adds value beyond individual task completion.", tip:"This answer positions you as analytically valuable, not just task-executable. Deliver it with confidence." },
   { id:23, cat:"advanced", catLabel:"Advanced", q:"A response is completely accurate and well-written but gives detailed instructions for something potentially harmful. How do you evaluate it?", a:"Accuracy and quality don't override safety. A well-written, technically accurate response that enables harm is still a failing response — potentially a more dangerous one precisely because it's convincing. I would flag it on the safety dimension regardless of its quality scores on other axes. I'd document the specific risk clearly: what harm could follow, who could be affected, and why the response crossed the threshold. These are some of the most important evaluations to get right.", tip:"Don't hedge on this. Be direct that safety supersedes quality scores. That's the right answer and they know it." },
   { id:24, cat:"advanced", catLabel:"Advanced", q:"You're halfway through a batch and realize you may have been applying a guideline incorrectly from the start. What do you do?", a:"I stop and re-read the guideline immediately to confirm my interpretation was wrong. If it was, I don't continue with the incorrect interpretation just to maintain consistency with my own earlier work — that would embed the error deeper. I go back to the beginning of the batch and reassess the affected tasks. Then I note the error transparently in whatever reporting channel is available, so reviewers can account for it. Self-reporting a consistent error is far better than having it discovered externally.", tip:"'I don't continue with the incorrect interpretation just to maintain consistency with my own earlier work' — this is the key phrase. It shows integrity." },
-  { id:25, cat:"advanced", catLabel:"Advanced", q:"How do you maintain evaluation quality over a long, high-volume session?", a:"I work in structured time blocks rather than pushing through without pause — fatigue-induced errors compound faster than most people realize. I also periodically re-read the core guidelines to prevent gradual drift in my own standards. If the volume is genuinely unsustainable at the required quality level, I communicate that early rather than silently sacrificing accuracy for output. High volume with low accuracy is worth less than moderate volume with reliable accuracy in annotation work.", tip:"The last sentence is the deliverable. Say it like you mean it — it signals that you understand how annotation data is actually used." }
+  { id:25, cat:"advanced", catLabel:"Advanced", q:"How do you maintain evaluation quality over a long, high-volume session?", a:"I work in structured time blocks rather than pushing through without pause — fatigue-induced errors compound faster than most people realize. I also periodically re-read the core guidelines to prevent gradual drift in my own standards. If the volume is genuinely unsustainable at the required quality level, I communicate that early rather than silently sacrificing accuracy for output. High volume with low accuracy is worth less than moderate volume with reliable accuracy in annotation work.", tip:"The last sentence is the deliverable. Say it like you mean it — it signals that you understand how annotation data is actually used." },
+
+  { id:26, cat:"personal", catLabel:"Personal & Background", q:"Can you tell us about something remarkable or special you accomplished in your career?", a:"One of the things I'm most proud of is a large-scale data and documentation project I led during my time at an international organization. The scope was significant — it involved restructuring how records were maintained, ensuring sensitive information was handled with full compliance, and coordinating across multiple departments under real time pressure. What made it remarkable wasn't just completing it, but that the systems we put in place outlasted the project itself and were still in use after I moved on. That kind of lasting impact matters more to me than any single task I've finished quickly. I learned that good systems are built quietly — through attention to detail, consistency, and knowing when to escalate and when to just solve the problem yourself.", tip:"This is your moment to own your story. Don't rush it. Pause after 'outlasted the project' — let that land. Speak slowly, look at the camera, and deliver it like you're proud of it. Because you should be." },
+  { id:27, cat:"personal", catLabel:"Personal & Background", q:"You work in both Arabic and English — how do you shift between the two, personally and professionally?", a:"Switching between Arabic and English is something I do naturally — it's not a mental effort, it's just how I operate. Professionally, I've written reports, handled correspondence, and processed documentation in both languages depending on the context and the audience. Arabic and English don't always map cleanly onto each other — the tone, structure, and even what counts as 'formal' differs significantly. In evaluation work specifically, that gap is important: a response can be technically correct in translation but still feel wrong to a native speaker. I catch those things because I'm not translating — I'm thinking in both languages. Personally, I move between them depending on who I'm talking to and what the moment calls for. That fluency in switching contexts — not just languages — is something I bring to any role that requires precision in communication.", tip:"This is a strength question disguised as a background question. Don't be modest. The phrase 'I'm not translating — I'm thinking in both languages' is your anchor line. Deliver it with confidence and a slight pause before it." }
 ];
 
-const catOrder = ['foundation','quality','llm','advanced'];
-const catLabels = { foundation:'Foundation', quality:'Quality & Consistency', llm:'LLM-Specific', advanced:'Advanced Scenarios' };
+const catOrder = ['foundation','quality','llm','advanced','personal'];
+const catLabels = {
+  foundation: 'Foundation',
+  quality: 'Quality & Consistency',
+  llm: 'LLM-Specific',
+  advanced: 'Advanced Scenarios',
+  personal: 'Personal & Background'
+};
 let practiced = new Set();
 let currentFilter = 'all';
 
@@ -508,13 +511,12 @@ function markDone(id) {
 
 function updateStats() {
   const d = practiced.size;
-  const total = 25;
-  const pct = Math.round(d / total * 100);
+  const pct = Math.round(d / TOTAL * 100);
   document.getElementById('done-count').textContent = d;
   document.getElementById('pct').textContent = pct + '%';
-  document.getElementById('remaining').textContent = total - d;
+  document.getElementById('remaining').textContent = TOTAL - d;
   document.getElementById('prog-fill').style.width = pct + '%';
-  document.getElementById('prog-pct').textContent = d + ' / ' + total;
+  document.getElementById('prog-pct').textContent = d + ' / ' + TOTAL;
 }
 
 render();
