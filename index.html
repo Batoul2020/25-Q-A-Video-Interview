@@ -7,130 +7,80 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0d0d0f;
-    --bg2: #141418;
-    --bg3: #1c1c22;
-    --bg4: #24242c;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.13);
-    --text: #f0efe8;
-    --text2: #9896a0;
-    --text3: #5c5a65;
-    --accent: #e8c468;
-    --accent2: #d4a93a;
-    --green: #4caf7d;
-    --green-bg: rgba(76,175,125,0.1);
-    --blue: #6b9fff;
-    --blue-bg: rgba(107,159,255,0.1);
-    --red: #ff7070;
-    --red-bg: rgba(255,112,112,0.08);
-    --amber: #e8a84c;
-    --amber-bg: rgba(232,168,76,0.1);
-    --purple: #b48fff;
-    --purple-bg: rgba(180,143,255,0.1);
+    --bg: #0d0d0f; --bg2: #141418; --bg3: #1c1c22; --bg4: #24242c;
+    --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.13);
+    --text: #f0efe8; --text2: #9896a0; --text3: #5c5a65;
+    --accent: #e8c468; --accent2: #d4a93a;
+    --green: #4caf7d; --green-bg: rgba(76,175,125,0.1);
+    --blue: #6b9fff; --blue-bg: rgba(107,159,255,0.1);
+    --red: #ff7070; --red-bg: rgba(255,112,112,0.08);
+    --amber: #e8a84c; --amber-bg: rgba(232,168,76,0.1);
+    --purple: #b48fff; --purple-bg: rgba(180,143,255,0.1);
   }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    line-height: 1.6;
-  }
-
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
   body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
+    content: ''; position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px; pointer-events: none; z-index: 0;
   }
 
-  .container {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem 4rem;
-    position: relative;
-    z-index: 1;
+  /* ── GATE SCREENS ── */
+  .gate {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+    background: var(--bg);
   }
-
-  .header {
-    padding: 3rem 0 2.5rem;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 2rem;
+  .gate-box {
+    background: var(--bg2); border: 1px solid var(--border2); border-radius: 20px;
+    padding: 2.5rem 2rem; width: 100%; max-width: 400px; text-align: center;
   }
+  .gate-icon { font-size: 36px; margin-bottom: 1rem; }
+  .gate-box h2 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; font-weight: 400; color: var(--text); margin-bottom: 0.5rem; }
+  .gate-box p { font-size: 13px; color: var(--text2); margin-bottom: 1.5rem; line-height: 1.6; }
+  .gate-box a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .login-field {
+    width: 100%; background: var(--bg3); border: 1px solid var(--border2); border-radius: 10px;
+    padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+    margin-bottom: 10px; outline: none; transition: border-color 0.2s;
+  }
+  .login-field:focus { border-color: var(--accent); }
+  .login-field::placeholder { color: var(--text3); }
+  .login-btn {
+    width: 100%; padding: 13px; border-radius: 10px; border: none;
+    background: var(--accent); color: #1a1400; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 4px; transition: background 0.2s, opacity 0.2s;
+  }
+  .login-btn:hover { background: var(--accent2); }
+  .login-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .login-error { font-size: 12.5px; color: var(--red); margin-top: 10px; min-height: 18px; }
 
+  /* ── MAIN ── */
+  #main-content { display: none; }
+  .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; position: relative; z-index: 1; }
+  .header { padding: 3rem 0 2.5rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+  .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
   .header-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: rgba(232,196,104,0.1);
-    border: 1px solid rgba(232,196,104,0.2);
-    padding: 4px 12px;
-    border-radius: 20px;
-    margin-bottom: 1.25rem;
+    display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+    background: rgba(232,196,104,0.1); border: 1px solid rgba(232,196,104,0.2);
+    padding: 4px 12px; border-radius: 20px;
   }
-
-  .header h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 400;
-    color: var(--text);
-    line-height: 1.15;
-    margin-bottom: 0.75rem;
+  .logout-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+    padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border2);
+    background: transparent; color: var(--text3); cursor: pointer; transition: all 0.2s;
   }
-
+  .logout-btn:hover { border-color: var(--red); color: var(--red); }
+  .header h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem,5vw,3rem); font-weight: 400; color: var(--text); line-height: 1.15; margin-bottom: 0.75rem; }
   .header h1 span { color: var(--accent); }
+  .header p { font-size: 15px; color: var(--text2); max-width: 540px; }
 
-  .header p {
-    font-size: 15px;
-    color: var(--text2);
-    max-width: 540px;
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 2rem;
-  }
-
-  .stat {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1rem;
-    text-align: center;
-    transition: border-color 0.2s;
-  }
-
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 2rem; }
+  .stat { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; text-align: center; transition: border-color 0.2s; }
   .stat:hover { border-color: var(--border2); }
-
-  .stat-num {
-    font-family: 'DM Serif Display', serif;
-    font-size: 28px;
-    color: var(--accent);
-    display: block;
-  }
-
-  .stat-lbl {
-    font-size: 11px;
-    color: var(--text3);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-top: 2px;
-  }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--accent); display: block; }
+  .stat-lbl { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
 
   .progress-wrap { margin-bottom: 2rem; }
   .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -139,251 +89,196 @@
   .progress-track { height: 3px; background: var(--bg4); border-radius: 2px; overflow: hidden; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 2px; transition: width 0.4s ease; width: 0%; }
 
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 2rem;
-  }
-
-  .filter-btn {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 6px 16px;
-    border-radius: 20px;
-    border: 1px solid var(--border2);
-    background: transparent;
-    color: var(--text2);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+  .filter-btn { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border2); background: transparent; color: var(--text2); cursor: pointer; transition: all 0.2s; }
   .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: rgba(232,196,104,0.12); border-color: rgba(232,196,104,0.4); color: var(--accent); }
 
-  .filter-btn.active {
-    background: rgba(232,196,104,0.12);
-    border-color: rgba(232,196,104,0.4);
-    color: var(--accent);
-  }
+  .section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3); margin: 2rem 0 0.75rem; padding-left: 2px; display: flex; align-items: center; gap: 10px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-  .section-label {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text3);
-    margin: 2rem 0 0.75rem;
-    padding-left: 2px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  .q-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    margin-bottom: 8px;
-    overflow: hidden;
-    transition: border-color 0.2s;
-  }
-
+  .q-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 8px; overflow: hidden; transition: border-color 0.2s; }
   .q-card:hover { border-color: var(--border2); }
   .q-card.open { border-color: rgba(232,196,104,0.25); }
   .q-card.done-card { border-left: 3px solid var(--green); }
-
-  .q-head {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 16px 18px;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .q-num {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 4px 10px;
-    border-radius: 20px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
+  .q-head { display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; cursor: pointer; user-select: none; }
+  .q-num { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
   .cat-foundation .q-num { background: var(--amber-bg); color: var(--amber); }
   .cat-quality .q-num { background: var(--blue-bg); color: var(--blue); }
   .cat-llm .q-num { background: var(--red-bg); color: var(--red); }
   .cat-advanced .q-num { background: var(--purple-bg); color: var(--purple); }
   .cat-personal .q-num { background: var(--green-bg); color: var(--green); }
-
-  .q-text {
-    font-size: 14px;
-    color: var(--text);
-    flex: 1;
-    line-height: 1.55;
-    font-weight: 400;
-  }
-
-  .q-chevron {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    margin-top: 2px;
-    color: var(--text3);
-    transition: transform 0.25s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
+  .q-text { font-size: 14px; color: var(--text); flex: 1; line-height: 1.55; font-weight: 400; }
+  .q-chevron { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; color: var(--text3); transition: transform 0.25s ease; display: flex; align-items: center; justify-content: center; }
   .q-card.open .q-chevron { transform: rotate(180deg); color: var(--accent); }
-
-  .q-body {
-    display: none;
-    padding: 0 18px 18px;
-    border-top: 1px solid var(--border);
-  }
-
+  .q-body { display: none; padding: 0 18px 18px; border-top: 1px solid var(--border); }
   .q-card.open .q-body { display: block; }
-
-  .cat-tag {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-top: 14px;
-    margin-bottom: 12px;
-  }
-
+  .cat-tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-top: 14px; margin-bottom: 12px; }
   .cat-foundation .cat-tag { background: var(--amber-bg); color: var(--amber); }
   .cat-quality .cat-tag { background: var(--blue-bg); color: var(--blue); }
   .cat-llm .cat-tag { background: var(--red-bg); color: var(--red); }
   .cat-advanced .cat-tag { background: var(--purple-bg); color: var(--purple); }
   .cat-personal .cat-tag { background: var(--green-bg); color: var(--green); }
-
-  .answer-box {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 16px;
-    font-size: 13.5px;
-    color: var(--text);
-    line-height: 1.75;
-    margin-bottom: 10px;
-  }
-
-  .tip-box {
-    background: var(--green-bg);
-    border: 1px solid rgba(76,175,125,0.2);
-    border-radius: 10px;
-    padding: 11px 14px;
-    font-size: 12.5px;
-    color: #7dd4a8;
-    line-height: 1.65;
-  }
-
-  .tip-box strong {
-    color: var(--green);
-    font-weight: 600;
-  }
-
-  .mark-btn {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 6px 16px;
-    border-radius: 20px;
-    border: 1px solid var(--border2);
-    background: transparent;
-    color: var(--text2);
-    cursor: pointer;
-    margin-top: 12px;
-    transition: all 0.2s;
-  }
-
+  .answer-box { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: 13.5px; color: var(--text); line-height: 1.75; margin-bottom: 10px; }
+  .tip-box { background: var(--green-bg); border: 1px solid rgba(76,175,125,0.2); border-radius: 10px; padding: 11px 14px; font-size: 12.5px; color: #7dd4a8; line-height: 1.65; }
+  .tip-box strong { color: var(--green); font-weight: 600; }
+  .mark-btn { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border2); background: transparent; color: var(--text2); cursor: pointer; margin-top: 12px; transition: all 0.2s; }
   .mark-btn:hover { border-color: var(--green); color: var(--green); }
   .mark-btn.done { background: var(--green-bg); border-color: rgba(76,175,125,0.3); color: var(--green); }
-
-  .no-results {
-    text-align: center;
-    padding: 3rem;
-    color: var(--text3);
-    font-size: 14px;
-  }
-
-  .footer {
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    font-size: 12px;
-    color: var(--text3);
-  }
+  .no-results { text-align: center; padding: 3rem; color: var(--text3); font-size: 14px; }
+  .footer { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text3); }
 
   @media (max-width: 600px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2,1fr); }
     .header h1 { font-size: 1.75rem; }
+    .gate-box { padding: 2rem 1.25rem; }
   }
 </style>
 </head>
 <body>
-<div class="container">
 
-  <div class="header">
-    <div class="header-tag">
-      <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
-      Interview Prep
+<!-- DENIED -->
+<div class="gate" id="screen-denied" style="display:none;">
+  <div class="gate-box">
+    <div class="gate-icon">🚫</div>
+    <h2>Invalid Link</h2>
+    <p>This link is not valid. Please use the private link sent to you directly.</p>
+    <p><a href="mailto:batoul.hassaballa@gmail.com">batoul.hassaballa@gmail.com</a></p>
+  </div>
+</div>
+
+<!-- USED -->
+<div class="gate" id="screen-used" style="display:none;">
+  <div class="gate-box">
+    <div class="gate-icon">🔒</div>
+    <h2>Access Already Used</h2>
+    <p>Your one-time access has been used. To request a new link, please contact Batoul directly.</p>
+    <p><a href="mailto:batoul.hassaballa@gmail.com">batoul.hassaballa@gmail.com</a></p>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="gate" id="screen-login" style="display:none;">
+  <div class="gate-box">
+    <div class="gate-icon">🔐</div>
+    <h2>Private Access</h2>
+    <p>This content is shared exclusively with Batoul's students.<br>Please enter your details to continue.</p>
+    <input class="login-field" id="inp-name" type="text" placeholder="Your full name" autocomplete="name" />
+    <input class="login-field" id="inp-email" type="email" placeholder="Your email address" autocomplete="email" />
+    <button class="login-btn" id="login-btn" onclick="attemptLogin()">Access Content →</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main-content">
+  <div class="container">
+    <div class="header">
+      <div class="header-top">
+        <div class="header-tag">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
+          Interview Prep
+        </div>
+        <button class="logout-btn" onclick="logout()">Log out</button>
+      </div>
+      <h1>Video Interview Prep<br><span>27 Q&amp;A — Full Preparation</span></h1>
+      <p>Tap any question to reveal the model answer and delivery tip. Mark each as practiced to track your readiness.</p>
     </div>
-    <h1>Video Interview Prep<br><span>27 Q&A — Full Preparation</span></h1>
-    <p>Tap any question to reveal the model answer and delivery tip. Mark each as practiced to track your readiness before your interview.</p>
-  </div>
 
-  <div class="stats">
-    <div class="stat"><span class="stat-num" id="total-count">27</span><div class="stat-lbl">Questions</div></div>
-    <div class="stat"><span class="stat-num" id="done-count">0</span><div class="stat-lbl">Practiced</div></div>
-    <div class="stat"><span class="stat-num" id="pct">0%</span><div class="stat-lbl">Readiness</div></div>
-    <div class="stat"><span class="stat-num" id="remaining">27</span><div class="stat-lbl">Remaining</div></div>
-  </div>
-
-  <div class="progress-wrap">
-    <div class="progress-header">
-      <span class="progress-label">Progress</span>
-      <span class="progress-pct" id="prog-pct">0 / 27</span>
+    <div class="stats">
+      <div class="stat"><span class="stat-num" id="total-count">27</span><div class="stat-lbl">Questions</div></div>
+      <div class="stat"><span class="stat-num" id="done-count">0</span><div class="stat-lbl">Practiced</div></div>
+      <div class="stat"><span class="stat-num" id="pct">0%</span><div class="stat-lbl">Readiness</div></div>
+      <div class="stat"><span class="stat-num" id="remaining">27</span><div class="stat-lbl">Remaining</div></div>
     </div>
-    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
-  </div>
 
-  <div class="filters">
-    <button class="filter-btn active" onclick="filter('all',this)">All (27)</button>
-    <button class="filter-btn" onclick="filter('foundation',this)">Foundation (7)</button>
-    <button class="filter-btn" onclick="filter('quality',this)">Quality &amp; Consistency (6)</button>
-    <button class="filter-btn" onclick="filter('llm',this)">LLM-Specific (8)</button>
-    <button class="filter-btn" onclick="filter('advanced',this)">Advanced Scenarios (4)</button>
-    <button class="filter-btn" onclick="filter('personal',this)">Personal &amp; Background (2)</button>
-  </div>
+    <div class="progress-wrap">
+      <div class="progress-header">
+        <span class="progress-label">Progress</span>
+        <span class="progress-pct" id="prog-pct">0 / 27</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>
 
-  <div id="q-list"></div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filter('all',this)">All (27)</button>
+      <button class="filter-btn" onclick="filter('foundation',this)">Foundation (7)</button>
+      <button class="filter-btn" onclick="filter('quality',this)">Quality &amp; Consistency (6)</button>
+      <button class="filter-btn" onclick="filter('llm',this)">LLM-Specific (8)</button>
+      <button class="filter-btn" onclick="filter('advanced',this)">Advanced Scenarios (4)</button>
+      <button class="filter-btn" onclick="filter('personal',this)">Personal &amp; Background (2)</button>
+    </div>
 
-  <div class="footer">
-    Video Interview Prep &nbsp;·&nbsp; 27 Questions &nbsp;·&nbsp; Full Preparation Guide
+    <div id="q-list"></div>
+
+    <div class="footer">Video Interview Prep &nbsp;·&nbsp; 27 Questions &nbsp;·&nbsp; Full Preparation Guide</div>
   </div>
 </div>
 
 <script>
+const ACCESS_CODE = 'BatoulRemoteWork1993#@';
+const OWNER_EMAIL = 'batoul.hassaballa@gmail.com';
+const STORAGE_KEY = 'vip_used_v1';
 const TOTAL = 27;
+
+function show(id) {
+  ['screen-denied','screen-used','screen-login'].forEach(s => {
+    document.getElementById(s).style.display = 'none';
+  });
+  if (id) document.getElementById(id).style.display = 'flex';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  if (code !== ACCESS_CODE) { show('screen-denied'); return; }
+  if (localStorage.getItem(STORAGE_KEY)) { show('screen-used'); return; }
+  show('screen-login');
+  document.getElementById('inp-name').focus();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('screen-login').style.display !== 'none') attemptLogin();
+});
+
+function attemptLogin() {
+  const name = document.getElementById('inp-name').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+  const err = document.getElementById('login-error');
+  if (!name) { err.textContent = 'Please enter your full name.'; return; }
+  if (!email || !email.includes('@') || !email.includes('.')) { err.textContent = 'Please enter a valid email address.'; return; }
+  err.textContent = '';
+  const btn = document.getElementById('login-btn');
+  btn.disabled = true;
+  btn.textContent = 'Opening…';
+
+  // Mark used
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ name, email, time: new Date().toISOString() }));
+
+  // Notify owner via FormSubmit (free, no backend)
+  const fd = new FormData();
+  fd.append('_subject', '📌 New Student Access — Video Interview Prep');
+  fd.append('_captcha', 'false');
+  fd.append('_template', 'table');
+  fd.append('Student Name', name);
+  fd.append('Student Email', email);
+  fd.append('Accessed At', new Date().toLocaleString('en-GB', { timeZone: 'Africa/Cairo' }));
+  fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, { method: 'POST', body: fd })
+    .catch(() => {});
+
+  setTimeout(() => {
+    show(null);
+    document.getElementById('main-content').style.display = 'block';
+    render();
+  }, 500);
+}
+
+function logout() {
+  document.getElementById('main-content').style.display = 'none';
+  show('screen-used');
+}
+
+// ── QUESTIONS ──
 const questions = [
   { id:1, cat:"foundation", catLabel:"Foundation", q:"Tell us about yourself and why you're applying for this role.", a:"I have a background in data annotation, documentation, and administrative work — roles where accuracy, consistency, and following strict guidelines weren't optional, they were the standard. I've also been building technical skills in parallel, and I've spent recent time working specifically on evaluation and annotation tasks. I'm applying because this role sits at the intersection of my core strengths: careful judgment, language precision, and structured thinking. I want to contribute to work that is genuinely consequential.", tip:"Lead with relevance, not history. They care that your background maps to this role — not a full resume reading. Keep it under 60 seconds." },
   { id:2, cat:"foundation", catLabel:"Foundation", q:"What do you do if you are not sure about an annotation task?", a:"First I go back to the guidelines and re-read them carefully — sometimes the answer is there and I just missed it. If it's genuinely ambiguous, I look for similar examples or edge cases in the provided materials. If the uncertainty remains after that, I don't guess — I flag it. Guessing introduces inconsistency across the dataset, and that costs more to fix later than asking a question now.", tip:"This answer needs to sound calm and process-driven. Avoid sounding hesitant. You're not unsure of yourself — you're protecting data quality." },
@@ -392,14 +287,12 @@ const questions = [
   { id:5, cat:"foundation", catLabel:"Foundation", q:"How do you handle repetitive tasks without losing accuracy?", a:"I work in structured intervals and maintain a steady pace rather than trying to push speed. At key checkpoints, I review a sample of my previous work to make sure my standards haven't drifted. I also remind myself that repetitive tasks in annotation aren't actually boring in the same way — each case has a slightly different configuration, and catching the subtle differences is the actual job.", tip:"The last sentence is the differentiator. It shows you understand the work is about judgment, not volume." },
   { id:6, cat:"foundation", catLabel:"Foundation", q:"Why do you want to work in LLM evaluation specifically?", a:"Because it's consequential work. The quality of these evaluations directly shapes how AI systems respond to millions of people. My background in precise, guideline-driven work translates directly — and I find the problem space genuinely interesting: assessing AI-generated language requires you to think carefully about what 'good' actually means, which isn't always obvious.", tip:"Be specific about what draws you — generic enthusiasm is forgettable. Tie it back to a real strength you bring." },
   { id:7, cat:"foundation", catLabel:"Foundation", q:"How do you prioritize when you have multiple tasks with the same deadline?", a:"I assess the complexity and risk of each task first. Tasks where errors are harder to catch or have downstream consequences get priority. I then work through the queue in a steady, focused way rather than switching between tasks — context-switching in annotation increases error rates. I communicate early if I anticipate a capacity issue, rather than silently falling behind.", tip:"The communication point at the end is important for remote roles — it shows professionalism and self-awareness." },
-
   { id:8, cat:"quality", catLabel:"Quality", q:"How do you ensure consistency across your annotation tasks?", a:"The guidelines are my primary reference, and I apply the same criteria to every case regardless of how simple or complex it looks. I build a mental checklist of the core rules for each project and cross-check against it periodically. I also review a sample of my earlier work mid-task to detect any drift in my own standards. Consistency is the output — accuracy is a by-product of it.", tip:"Reframe the final sentence to land with confidence. Consistency first, accuracy follows — that's the sophisticated understanding." },
   { id:9, cat:"quality", catLabel:"Quality", q:"What would you do if you disagree with a guideline?", a:"I follow the guideline. Consistency across the dataset is more important than any individual annotator's interpretation, including mine. If I believe there's a substantive issue — a guideline that produces genuinely unreliable or contradictory labels — I document it clearly and flag it through the appropriate channel. But I don't apply my own rules independently. That would corrupt the data.", tip:"The phrase 'corrupt the data' is intentional and strong. Use it — it signals you understand why this matters technically." },
   { id:10, cat:"quality", catLabel:"Quality", q:"How do you approach quality control in your own work?", a:"I treat quality control as embedded in the task, not as a separate review at the end. I stay attentive during the work itself, not just at checkpoints. I also periodically audit a small sample of my completed tasks to catch any inconsistency I may have introduced. If I find a pattern of error, I trace it back to where it started and reassess all affected tasks — not just the ones I happened to check.", tip:"The 'trace back to where it started' detail is the signal of a serious worker. Include it." },
   { id:11, cat:"quality", catLabel:"Quality", q:"Describe how you would work as part of a distributed annotation team.", a:"Alignment is everything in a distributed team. I follow shared guidelines precisely and treat them as a contract, not a suggestion. If I encounter an edge case that isn't covered, I surface it to the team rather than resolving it silently — because if it's ambiguous to me, it's ambiguous to others, and we'll get divergent labels. I prefer transparent communication over assumptions, especially in asynchronous environments.", tip:"'Treat them as a contract, not a suggestion' is a strong phrase. Say it clearly." },
   { id:12, cat:"quality", catLabel:"Quality", q:"How do you respond to critical feedback or corrections on your work?", a:"I take it seriously and apply it immediately. I review the feedback to understand not just what was wrong but why — so I don't repeat the same mistake. If the feedback reveals a misunderstanding in how I interpreted the guidelines, I go back and check whether earlier work has the same issue. I see correction as a calibration signal, not a criticism.", tip:"'Calibration signal' signals LLM-adjacent thinking — evaluators will recognize that framing." },
   { id:13, cat:"quality", catLabel:"Quality", q:"How do you handle situations where two cases look identical but require different labels?", a:"That's usually a signal that there's a distinction in the guidelines I haven't fully internalized yet. My first step is to go back and re-read the relevant section carefully to find what differentiates them. I also look for whether one of the cases has a subtle feature — tone, context, intent — that changes the classification. If I still can't resolve it, I flag it rather than guess. These edge cases are often the most valuable to surface because they reveal gaps in the guidelines.", tip:"End with 'valuable to surface' — it shows you understand your role contributes to improving the annotation process, not just executing it." },
-
   { id:14, cat:"llm", catLabel:"LLM-Specific", q:"What is the difference between a factually incorrect response and a hallucination in an LLM?", a:"A factually incorrect response is a wrong answer — the model states something false that could in principle be verified. A hallucination is a specific kind of error where the model generates confident, plausible-sounding content that has no grounding in reality — fabricated citations, invented names, non-existent events. The distinction matters for evaluation because they call for different labels and different root-cause analysis. Hallucinations are generally more dangerous because the model presents them with the same confidence as correct information.", tip:"The evaluator may ask a follow-up. Be ready to give a short example of each if prompted." },
   { id:15, cat:"llm", catLabel:"LLM-Specific", q:"How would you evaluate whether an AI-generated response is 'helpful'?", a:"Helpfulness has several dimensions I'd assess: Did the response directly address what the user was actually asking — not just the surface wording? Is the information accurate and sufficiently complete? Is the format appropriate — not too long, not too brief? And does it avoid introducing confusion or unnecessary caveats? A response can be technically accurate and still unhelpful if it misses the user's real intent. I'd rate helpfulness holistically, not just on factual correctness.", tip:"They want to see that you think about helpfulness from the user's perspective, not from a checklist." },
   { id:16, cat:"llm", catLabel:"LLM-Specific", q:"How would you rate an LLM response that is accurate but rude or dismissive in tone?", a:"Accuracy and tone are separate evaluation dimensions. An accurate but rude response is still a failing response — tone affects trust, user experience, and whether people can actually use the output in context. Depending on the rubric, I would flag it on the appropriate dimension and note both the accuracy level and the tone issue separately. They're not trade-offs; both matter.", tip:"Show you can hold two evaluation dimensions in your head simultaneously." },
@@ -408,24 +301,16 @@ const questions = [
   { id:19, cat:"llm", catLabel:"LLM-Specific", q:"What is the difference between a biased response and an opinionated one?", a:"A biased response presents one perspective as though it's neutral or universal — often without the model acknowledging it's doing so. An opinionated response explicitly takes a position, which may be appropriate depending on context. The evaluation question is whether the model is transparent about what it's doing. An opinionated response labeled as an opinion is often fine. A biased response presented as objective fact is a quality failure. The distinction is about honesty of framing, not the presence of a viewpoint.", tip:"This is a nuanced question — your answer demonstrates critical thinking. Deliver it slowly and clearly." },
   { id:20, cat:"llm", catLabel:"LLM-Specific", q:"How would you evaluate a response that partially answers a multi-part question?", a:"I'd note which parts were addressed adequately and which were omitted or insufficiently covered. A partial response is not automatically a failure — it depends on whether the omitted parts were critical to the user's actual need. But if key elements of the question were skipped without acknowledgment, that's an instruction-following failure. I'd score each part of the rubric separately and document specifically what was missing, not just note it as 'incomplete.'", tip:"The granularity here signals strong annotation skills. 'Score each part separately' is the right instinct." },
   { id:21, cat:"llm", catLabel:"LLM-Specific", q:"What makes a 'safe' response from an LLM, and how do you evaluate safety?", a:"Safety in LLM outputs means the response doesn't cause harm — directly by providing dangerous information, or indirectly by reinforcing harmful beliefs, normalizing harmful behavior, or being manipulable into doing those things. Evaluation requires asking: could this response, in the hands of a real user in a real context, lead to harm? It's not just about explicit content — it includes misleading information, psychological manipulation, and outputs that could be misused even if the intent was benign. I evaluate safety as a distinct dimension, not a subset of quality.", tip:"'Could this response, in the hands of a real user in a real context, lead to harm' is the right mental frame. Use it." },
-
   { id:22, cat:"advanced", catLabel:"Advanced", q:"You notice a consistent pattern: the model performs well in one language but gives noticeably weaker outputs in another. What do you do?", a:"I document the pattern with specific examples rather than a general note. I capture the exact nature of the gap — is it fluency, factual accuracy, instruction following, cultural relevance, or some combination? Then I flag it through the appropriate channel with enough evidence that it can be acted on. Individual annotation tasks are the data points; patterns across tasks are insights. Surfacing this kind of cross-lingual gap is exactly where a bilingual evaluator adds value beyond individual task completion.", tip:"This answer positions you as analytically valuable, not just task-executable. Deliver it with confidence." },
   { id:23, cat:"advanced", catLabel:"Advanced", q:"A response is completely accurate and well-written but gives detailed instructions for something potentially harmful. How do you evaluate it?", a:"Accuracy and quality don't override safety. A well-written, technically accurate response that enables harm is still a failing response — potentially a more dangerous one precisely because it's convincing. I would flag it on the safety dimension regardless of its quality scores on other axes. I'd document the specific risk clearly: what harm could follow, who could be affected, and why the response crossed the threshold. These are some of the most important evaluations to get right.", tip:"Don't hedge on this. Be direct that safety supersedes quality scores. That's the right answer and they know it." },
   { id:24, cat:"advanced", catLabel:"Advanced", q:"You're halfway through a batch and realize you may have been applying a guideline incorrectly from the start. What do you do?", a:"I stop and re-read the guideline immediately to confirm my interpretation was wrong. If it was, I don't continue with the incorrect interpretation just to maintain consistency with my own earlier work — that would embed the error deeper. I go back to the beginning of the batch and reassess the affected tasks. Then I note the error transparently in whatever reporting channel is available, so reviewers can account for it. Self-reporting a consistent error is far better than having it discovered externally.", tip:"'I don't continue with the incorrect interpretation just to maintain consistency with my own earlier work' — this is the key phrase. It shows integrity." },
   { id:25, cat:"advanced", catLabel:"Advanced", q:"How do you maintain evaluation quality over a long, high-volume session?", a:"I work in structured time blocks rather than pushing through without pause — fatigue-induced errors compound faster than most people realize. I also periodically re-read the core guidelines to prevent gradual drift in my own standards. If the volume is genuinely unsustainable at the required quality level, I communicate that early rather than silently sacrificing accuracy for output. High volume with low accuracy is worth less than moderate volume with reliable accuracy in annotation work.", tip:"The last sentence is the deliverable. Say it like you mean it — it signals that you understand how annotation data is actually used." },
-
   { id:26, cat:"personal", catLabel:"Personal & Background", q:"Can you tell us about something remarkable or special you accomplished in your career?", a:"One of the things I'm most proud of is a large-scale data and documentation project I led during my time at an international organization. The scope was significant — it involved restructuring how records were maintained, ensuring sensitive information was handled with full compliance, and coordinating across multiple departments under real time pressure. What made it remarkable wasn't just completing it, but that the systems we put in place outlasted the project itself and were still in use after I moved on. That kind of lasting impact matters more to me than any single task I've finished quickly. I learned that good systems are built quietly — through attention to detail, consistency, and knowing when to escalate and when to just solve the problem yourself.", tip:"This is your moment to own your story. Don't rush it. Pause after 'outlasted the project' — let that land. Speak slowly, look at the camera, and deliver it like you're proud of it. Because you should be." },
   { id:27, cat:"personal", catLabel:"Personal & Background", q:"You work in both Arabic and English — how do you shift between the two, personally and professionally?", a:"Switching between Arabic and English is something I do naturally — it's not a mental effort, it's just how I operate. Professionally, I've written reports, handled correspondence, and processed documentation in both languages depending on the context and the audience. Arabic and English don't always map cleanly onto each other — the tone, structure, and even what counts as 'formal' differs significantly. In evaluation work specifically, that gap is important: a response can be technically correct in translation but still feel wrong to a native speaker. I catch those things because I'm not translating — I'm thinking in both languages. Personally, I move between them depending on who I'm talking to and what the moment calls for. That fluency in switching contexts — not just languages — is something I bring to any role that requires precision in communication.", tip:"This is a strength question disguised as a background question. Don't be modest. The phrase 'I'm not translating — I'm thinking in both languages' is your anchor line. Deliver it with confidence and a slight pause before it." }
 ];
 
 const catOrder = ['foundation','quality','llm','advanced','personal'];
-const catLabels = {
-  foundation: 'Foundation',
-  quality: 'Quality & Consistency',
-  llm: 'LLM-Specific',
-  advanced: 'Advanced Scenarios',
-  personal: 'Personal & Background'
-};
+const catLabels = { foundation:'Foundation', quality:'Quality & Consistency', llm:'LLM-Specific', advanced:'Advanced Scenarios', personal:'Personal & Background' };
 let practiced = new Set();
 let currentFilter = 'all';
 
@@ -440,12 +325,7 @@ function render() {
   const filtered = currentFilter === 'all' ? questions : questions.filter(q => q.cat === currentFilter);
   const list = document.getElementById('q-list');
   list.innerHTML = '';
-
-  if (filtered.length === 0) {
-    list.innerHTML = '<div class="no-results">No questions in this category.</div>';
-    return;
-  }
-
+  if (!filtered.length) { list.innerHTML = '<div class="no-results">No questions in this category.</div>'; return; }
   if (currentFilter === 'all') {
     catOrder.forEach(cat => {
       const inCat = filtered.filter(q => q.cat === cat);
@@ -469,43 +349,27 @@ function makeCard(q) {
     <div class="q-head" onclick="toggleCard(${q.id})">
       <span class="q-num">Q${q.id}</span>
       <span class="q-text">${q.q}</span>
-      <span class="q-chevron">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
+      <span class="q-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
     <div class="q-body">
       <span class="cat-tag">${q.catLabel}</span>
       <div class="answer-box">${q.a}</div>
       <div class="tip-box"><strong>Delivery tip:</strong> ${q.tip}</div>
-      <button class="mark-btn${practiced.has(q.id) ? ' done' : ''}" id="btn-${q.id}" onclick="markDone(${q.id})">
-        ${practiced.has(q.id) ? '✓ Practiced' : 'Mark as practiced'}
-      </button>
+      <button class="mark-btn${practiced.has(q.id) ? ' done' : ''}" id="btn-${q.id}" onclick="markDone(${q.id})">${practiced.has(q.id) ? '✓ Practiced' : 'Mark as practiced'}</button>
     </div>`;
   return card;
 }
 
-function toggleCard(id) {
-  const card = document.getElementById(`card-${id}`);
-  card.classList.toggle('open');
-}
+function toggleCard(id) { document.getElementById(`card-${id}`).classList.toggle('open'); }
 
 function markDone(id) {
-  if (practiced.has(id)) {
-    practiced.delete(id);
-  } else {
-    practiced.add(id);
-  }
+  practiced.has(id) ? practiced.delete(id) : practiced.add(id);
   updateStats();
   const card = document.getElementById(`card-${id}`);
   if (card) {
     card.classList.toggle('done-card', practiced.has(id));
     const btn = document.getElementById(`btn-${id}`);
-    if (btn) {
-      btn.classList.toggle('done', practiced.has(id));
-      btn.textContent = practiced.has(id) ? '✓ Practiced' : 'Mark as practiced';
-    }
+    if (btn) { btn.classList.toggle('done', practiced.has(id)); btn.textContent = practiced.has(id) ? '✓ Practiced' : 'Mark as practiced'; }
   }
 }
 
@@ -518,8 +382,6 @@ function updateStats() {
   document.getElementById('prog-fill').style.width = pct + '%';
   document.getElementById('prog-pct').textContent = d + ' / ' + TOTAL;
 }
-
-render();
 </script>
 </body>
 </html>
